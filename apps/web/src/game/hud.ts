@@ -33,6 +33,7 @@ export class Hud {
   private readonly fares = el('b', '', '0')
   private readonly notches: HTMLElement[]
   private readonly prompt = el('div', 'hud-prompt')
+  private readonly chatButton = el('button', 'hud-chat', text.hud.chat, { type: 'button', 'aria-haspopup': 'true' })
   private readonly promptKey = el('kbd', 'hud-key')
   private readonly promptText = el('span')
   private readonly promptHint = el('small')
@@ -65,7 +66,7 @@ export class Hud {
     this.notches = t.speed.map((name) => el('li', '', name))
     const menu = el('button', 'hud-menu', '☰', { type: 'button', 'aria-label': t.menu })
     menu.onclick = options.onMenu
-    const chat = el('button', 'hud-chat', t.chat, { type: 'button', 'aria-haspopup': 'true' })
+    const chat = this.chatButton
     chat.onclick = () => this.toggleWheel()
     this.wheel = el('div', 'hud-wheel', text.phrases.map((phrase, i) => {
       const b = el('button', '', [el('kbd', '', String(i + 1)), document.createTextNode(phrase)], { type: 'button' })
@@ -214,7 +215,15 @@ export class Hud {
     const at = stage.project(target.x, 2.75, target.z)
     const width = stage.renderer.domElement.clientWidth
     const half = this.prompt.offsetWidth / 2 + 8
-    this.prompt.style.transform = `translate(${Math.round(Math.max(half, Math.min(width - half, at.x)))}px, ${Math.round(Math.max(150, at.y - 26))}px) translate(-50%, -100%)`
+    let bottom = Math.max(150, at.y - 26)
+    let right = width
+    // The hint never covers the buttons for the menu. It goes to the left of them, or below them on a narrow screen.
+    const buttons = this.chatButton.getBoundingClientRect(), height = this.prompt.offsetHeight
+    if (bottom - height < buttons.bottom) {
+      if (half * 2 < buttons.left) right = buttons.left
+      else bottom = buttons.bottom + height + 6
+    }
+    this.prompt.style.transform = `translate(${Math.round(Math.max(half, Math.min(right - half, at.x)))}px, ${Math.round(bottom)}px) translate(-50%, -100%)`
     put(this.promptKey, controls.device === 'pad' ? 'A' : controls.device === 'touch' ? '●' : keyLabel(settings.keys.action))
     put(this.promptText, text.jobs[target.job]!)
 

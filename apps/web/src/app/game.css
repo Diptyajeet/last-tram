@@ -43,7 +43,7 @@
 .hud-problems .is-severe { border-color: #b0241c; background: #ffd9c7; }
 
 .hud-prompt { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; background: #f1e4c3; color: #2b1a18; padding: .35rem .9rem .3rem .45rem; font-weight: 650; font-size: 1.1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; }
-.hud-prompt small { display: block; font-weight: 500; font-size: .88rem; }
+.hud-prompt small { display: block; font-weight: 500; font-size: .88rem; white-space: normal; text-wrap: balance; max-width: min(24rem, calc(100vw - 3rem)); }
 .hud-prompt small:empty { display: none; }
 .hud-key { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: .1rem .5rem 0; background: #2b1a18; color: #fff6dc; font: inherit; font-size: .95rem; font-weight: 650; }
 .hud-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #17784a; transform-origin: left; transform: scaleX(0); }

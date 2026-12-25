@@ -19,6 +19,7 @@ export function SettingsForm() {
     <label className="slider">{label}<input type="range" min={0} max={100} step={5} value={Math.round(settings[name] * 100)} onChange={(e) => set({ [name]: Number(e.target.value) / 100 })} /><output>{Math.round(settings[name] * 100)}</output></label>
   )
   const check = (name: 'captions' | 'tapToHold' | 'slowPractice', label: string) => <label className="check"><input type="checkbox" checked={settings[name]} onChange={(e) => set({ [name]: e.target.checked })} />{label}</label>
+  // Safari does not focus a button that is clicked, and without the focus no key would arrive here.
   const takeKey = (name: KeyName, e: React.KeyboardEvent) => {
     if (waiting !== name) return
     // Tab must always lead on, or the keyboard would be trapped here.
@@ -47,7 +48,7 @@ export function SettingsForm() {
         <section className="ticket space-y-3"><h2>{t.keys}</h2>
           <ul className="keys">
             {(Object.keys(DEFAULT_KEYS) as KeyName[]).map((name) => (
-              <li key={name}><span>{t.keyNames[name]}</span><button type="button" className="hud-key" aria-label={`${t.keyNames[name]}: ${waiting === name ? t.pressKey : keyLabel(settings.keys[name])}`} onClick={() => setWaiting(name)} onBlur={() => setWaiting(null)} onKeyDown={(e) => takeKey(name, e)}>{waiting === name ? t.pressKey : keyLabel(settings.keys[name])}</button></li>
+              <li key={name}><span>{t.keyNames[name]}</span><button type="button" className="hud-key" aria-label={`${t.keyNames[name]}: ${waiting === name ? t.pressKey : keyLabel(settings.keys[name])}`} onClick={(e) => { e.currentTarget.focus(); setWaiting(name) }} onBlur={() => setWaiting(null)} onKeyDown={(e) => takeKey(name, e)}>{waiting === name ? t.pressKey : keyLabel(settings.keys[name])}</button></li>
             ))}
           </ul>
           <Problem>{problem}</Problem>

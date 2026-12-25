@@ -24,7 +24,8 @@ for (const [size, options] of [['desktop', {}], ['phone', devices['Pixel 7']]] a
   })
 }
 
-test('the menus work with the keyboard alone', async ({ page }) => {
+test('the menus work with the keyboard alone', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari goes past links on every website, until its owner changes that in the settings.')
   await page.goto('/')
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to the content' })).toBeFocused()

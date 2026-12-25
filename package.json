@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "turbo run test",
     "e2e": "pnpm --filter @last-tram/web e2e",
+    "e2e:safari": "pnpm --filter @last-tram/web e2e:safari",
     "balance": "pnpm --filter @last-tram/bots balance",
     "check:production": "node scripts/check-production.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm test"

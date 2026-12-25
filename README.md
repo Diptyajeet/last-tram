@@ -46,6 +46,7 @@ More: [Architecture](docs/ARCHITECTURE.md) · [Study guide](docs/STUDY_GUIDE.md)
 |---|---|
 | `pnpm test` | Rules (thousands of random runs), bots, messages, rooms on a bad network, money and accounts |
 | `pnpm e2e` | Real browsers: four friends finish a run and get coins, a whole run by touch, accessibility, keyboard. Run `pnpm --filter @last-tram/web exec playwright install chromium` once before |
+| `pnpm e2e:safari` | The same in WebKit, the engine of Safari, without the touch tests. Install `webkit` in the same way |
 | `pnpm check:production` | A production build refuses the test sign-in and missing secrets, and the home page stays small |
 | `pnpm balance` | 12,000 bot runs, written to `docs/BALANCE.md` |
 | `pnpm typecheck`, `pnpm lint` | |
@@ -78,7 +79,8 @@ The database tests use a Postgres inside the process. Set `TEST_DATABASE_URL` to
 - The live services: Cloudflare, Neon and Vercel. The rooms ran in Cloudflare's local runtime, and the database tests ran on PGlite and on a real Postgres 18 in Docker.
 - The message for a used-up daily limit, against the real limit.
 - Real phones, real thumbs and real mobile networks. Phones were imitated in Chromium.
-- Safari and Firefox.
+- Safari on a real iPhone or Mac. The tests pass in WebKit, its engine, but the Windows version of WebKit has no sound, and iPhone screens were only imitated.
+- Firefox. The test browser did not start on the computer where this was built.
 - Real gamepads, and a screen reader used by a person. The menus pass the automatic accessibility rules (axe) and work with the keyboard.
 - The sound, by ear. It runs without errors.
 - The GitHub Actions workflow, because nothing has been pushed.

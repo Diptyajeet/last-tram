@@ -6,7 +6,7 @@ import type { Settings } from '@/lib/settings'
 import { Hud } from './hud'
 import { Controls } from './input'
 import type { Session } from './session'
-import { Sound } from './sound'
+import { openSound } from './sound'
 
 export interface GameOptions {
   root: HTMLElement
@@ -46,21 +46,22 @@ export async function startGame(options: GameOptions): Promise<Game> {
   const reduceFlashes = settings.flashes === 'reduced' || (settings.flashes === 'auto' && matchMedia('(prefers-reduced-motion: reduce)').matches)
   const stage = new Stage({ canvas, quality, looks: options.looks, paint: options.tram.paint, route: options.route, me: session.me, reduceFlashes, shake: settings.shake })
   const controls = new Controls(settings)
-  const sound = new Sound(settings, options.tram.bell, options.tram.horn)
+  const sound = openSound(settings, options.tram.bell, options.tram.horn)
   const hud = new Hud({ names: options.names, settings, controls, isPractice: options.isPractice, onSay: (n) => { session.say(n); if (options.isPractice) hud.bubble(session.me, n) }, onMenu: options.onMenu })
   controls.onMenu = options.onMenu
   root.append(canvas, hud.root)
   root.dataset.reduceFlashes = String(reduceFlashes)
 
-  const wakeSound = () => sound.wake()
-  addEventListener('pointerdown', wakeSound)
-  addEventListener('keydown', wakeSound)
-  stage.onLightning = () => { sound.thunder(); hud.thunder() }
+  const wakeSound = () => sound?.wake()
+  // A finger only counts for the browser when it is lifted.
+  const wakers = ['pointerdown', 'pointerup', 'keydown'] as const
+  for (const name of wakers) addEventListener(name, wakeSound)
+  stage.onLightning = () => { sound?.thunder(); hud.thunder() }
 
   let own: State | null = null
   const onEvents = (events: GameEvent[]) => {
     for (const e of events) {
-      sound.play(e)
+      sound?.play(e)
       hud.happened(e)
       if (own) stage.show(e, own)
       const job = JOB_OF[e.type]
@@ -93,7 +94,7 @@ export async function startGame(options: GameOptions): Promise<Game> {
     controls.look(target)
     stage.render(frame.state, own, seconds)
     hud.update(frame.state, own, target, stage, session.me)
-    sound.update(frame.state)
+    sound?.update(frame.state)
     stats.frames++
     if (stats.frames > 30) stats.worst = Math.max(stats.worst, seconds)
     adapt(seconds)
@@ -114,17 +115,16 @@ export async function startGame(options: GameOptions): Promise<Game> {
   return {
     session,
     stats,
-    setPaused(value) { isPaused = value && session.canPause; controls.isPaused = value; controls.clear(); if (session.canPause) sound.pause(value); last = performance.now() },
+    setPaused(value) { isPaused = value && session.canPause; controls.isPaused = value; controls.clear(); if (session.canPause) sound?.pause(value); last = performance.now() },
     bubble: (slot, phrase) => hud.bubble(slot, phrase),
     dispose() {
       cancelAnimationFrame(handle)
       observer.disconnect()
       // A newer screen may have taken over already.
       if (session.onEvents === onEvents) session.onEvents = null
-      removeEventListener('pointerdown', wakeSound)
-      removeEventListener('keydown', wakeSound)
+      for (const name of wakers) removeEventListener(name, wakeSound)
       controls.dispose()
-      sound.dispose()
+      sound?.dispose()
       stage.dispose()
       canvas.remove()
       hud.root.remove()

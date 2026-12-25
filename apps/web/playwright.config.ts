@@ -15,8 +15,12 @@ export default defineConfig({
     actionTimeout: 15_000, baseURL: `http://localhost:${port}`,
     // Several browsers share one computer here, often without a graphics card.
     storageState: { cookies: [], origins: [{ origin: `http://localhost:${port}`, localStorage: [{ name: 'last-tram-settings', value: '{"quality":"low"}' }] }] },
-    trace: 'retain-on-failure', launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
+    trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 }, launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } } },
+    // The engine of Safari. Touches need a tool that only Chromium has.
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } }, grepInvert: /thumb|by touch/ },
+  ],
   webServer: { command: `node ../../scripts/dev.mjs --memory --test --port=${port} --rooms-port=8917`, url: `http://localhost:${port}`, timeout: 90_000, stdout: 'ignore', stderr: 'pipe' },
 })
