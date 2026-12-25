@@ -1,6 +1,7 @@
 import { runInDurableObject } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { vi } from 'vitest'
+import type { State } from '@last-tram/sim'
 import type { Env } from '../src/env'
 import type { Player } from './client'
 
@@ -8,7 +9,7 @@ export const stubOf = (room: string) => {
   const { ROOMS } = env as unknown as Env
   return ROOMS.get(ROOMS.idFromName(room))
 }
-type Inside = { run: { state: import('@last-tram/sim').State } | null; saveRun(): void; deliver(): Promise<void>; parcels(): { tries: number }[] }
+type Inside = { run: { state: State } | null; saveRun(): void; deliver(): Promise<void>; parcels(): { tries: number }[] }
 export const inside = <T>(room: string, look: (room: Inside) => T) => runInDurableObject(stubOf(room), (instance) => look(instance as unknown as Inside))
 
 /** Stands in for the website and remembers what it was told. */

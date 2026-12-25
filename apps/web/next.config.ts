@@ -14,6 +14,7 @@ const policy = [
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  agentRules: false,
   reactStrictMode: true,
   typedRoutes: true,
   distDir: process.env.NEXT_DIST || '.next',

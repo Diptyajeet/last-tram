@@ -16,6 +16,7 @@
     "test": "turbo run test",
     "e2e": "pnpm --filter @last-tram/web e2e",
     "balance": "pnpm --filter @last-tram/bots balance",
+    "check:production": "node scripts/check-production.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "devDependencies": {

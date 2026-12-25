@@ -103,7 +103,11 @@ export class Room extends DurableObject<Env> {
     return null
   }
 
-  override webSocketClose(socket: WebSocket): void { this.lost(socket) }
+  override webSocketClose(socket: WebSocket): void {
+    // Answers the goodbye. Without it the browser would wait, and reconnect much later.
+    try { socket.close(1000) } catch { /* It is closed already. */ }
+    this.lost(socket)
+  }
   override webSocketError(socket: WebSocket): void { this.lost(socket) }
 
   private lost(socket: WebSocket): void {

@@ -1,7 +1,8 @@
 import { isSigned } from '@last-tram/protocol'
 import { Over } from '@last-tram/sim'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { Player, SECRET, startRun, waitFor } from './client'
+import type { Player} from './client';
+import { SECRET, startRun, waitFor } from './client'
 import { cleanUp, inside, keep, website } from './website'
 
 beforeEach(() => website.open())

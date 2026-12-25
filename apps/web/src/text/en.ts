@@ -1,0 +1,82 @@
+/**
+ * Every word a player can read, in English. To add a language, copy this file,
+ * translate the right-hand sides, and add it to index.ts. The type checker then
+ * tells you what is missing.
+ */
+export const en = {
+  code: 'en',
+  name: 'Last Tram',
+  tagline: 'It is 11:40 pm in the monsoon. Bring the last tram home before the power is cut at midnight.',
+  nav: { home: 'Home', wardrobe: 'Wardrobe', friends: 'Friends', boards: 'Best runs', me: 'My ticket', settings: 'Settings', credits: 'Credits', skip: 'Skip to the content', menu: 'Pages' },
+  home: {
+    open: 'Open a room', openHint: 'Two to four friends, about seven minutes',
+    practice: 'Practise alone', practiceHint: 'With a helper bot, in your browser',
+    join: 'Join a room', code: 'Room code', codeHint: 'Eight letters and digits', joinButton: 'Join',
+    howTitle: 'One tram, too many jobs',
+    how: [
+      ['Drive', 'Keep the speed right. Slow down for bends and floods.'],
+      ['Repair', 'Hook the pole back on the wire and carry new fuses.'],
+      ['Bail', 'Fill the bucket, empty it out of a window, and try not to hit a friend.'],
+      ['Look after people', 'Sell tickets, hand out umbrellas, and find a seat for the ghost.'],
+    ],
+    closed: 'The depot is closed until 5:30 am IST. Practice runs still work.',
+  },
+  signIn: { google: 'Sign in with Google', test: 'Local sign-in', testHint: 'Only on your own computer, for tests', out: 'Sign out', why: 'Your coins, looks and best runs are then the same on every device.', none: 'Signing in is not set up on this copy.', guest: 'You play as a guest on this browser.' },
+  room: {
+    title: 'The crew', code: 'Room code', copy: 'Copy the link', copied: 'Link copied', share: 'Send this link to your friends. It opens the room.',
+    waiting: 'Free place', ready: 'I am ready', notReady: 'Not ready yet', isReady: 'Ready', away: 'Away', host: 'Host', you: 'You', start: 'Ring the bell and go', startAlone: 'Go with a helper bot',
+    waitForReady: 'Waiting until everybody is ready', waitForHost: 'The host starts the run', remove: 'Remove', leave: 'Leave the room', invite: 'Invite', invited: 'Invited', inviteTitle: 'Friends who are here',
+    route: 'Route', difficulty: 'Weather', needsLevel: 'Opens at level {0}', connecting: 'Walking to the stop…', reconnecting: 'The line is broken. Getting you back on the tram…', back: 'Back to the start',
+  },
+  closed: {
+    4000: 'The connection sent something the room could not read.', 4001: 'Too many messages were sent.', 4002: 'Too much was sent at once.', 4003: 'This tram already has four people.',
+    4004: 'The host removed you from this room.', 4005: 'You opened this room in another tab.', 4006: 'There is a newer version. Please refresh the page.', 4007: 'There is no room with this code. It may have closed.',
+    4008: 'This crew is already on its way. Try again in a few minutes.', 4009: 'This room was closed.', 4010: 'You cannot join this room.', lost: 'The connection was lost for too long.', limit: 'The depot is closed until 5:30 am IST. Practice runs still work.',
+  } as Record<string | number, string>,
+  routes: { 'last-line': 'The Last Line', 'river-line': 'The River Line', 'south-line': 'The South Line', test: 'Test track' } as Record<string, string>,
+  difficulties: ['Drizzle', 'Monsoon', 'Kalbaishakhi'],
+  difficultyHints: ['First-time crews usually get home', 'For a crew that has done this before', 'A nor’wester. For crews who know every job'],
+  practice: { title: 'Practise alone', about: 'A helper bot rides with you. Practice runs in your browser and earns no coins.', slow: 'Slower practice', start: 'Start' },
+  jobs: ['', 'Take a fuse', 'Take an umbrella', 'Take a banana', 'Pick up', 'Faster', 'Hold the brake', 'Hook the pole now', 'Fit the fuse', 'Drop sand', 'Fill the bucket', 'Empty the bucket', 'Ring the bell', 'Doors', 'Sell a ticket', 'Give the umbrella', 'Calm them', 'Push', 'Lift the branch', 'Feed the cow', 'Catch it', 'Greet the ghost'],
+  /** Shown the first few times at each job. */
+  hints: ['', 'Carry it to the fuse box near the front.', 'Give it to a passenger with a blue drop.', 'A cow on the track wants this.', 'You can throw things to a friend.', 'Tap for faster. With empty hands, the other button is slower.', 'Stops quickly. Wet rails need sand first.', 'Tap when the pole passes the green ring.', 'Hold until the light turns green.', 'Hold it. Sand gives the wheels grip.', 'Hold it to scoop water from the floor.', 'Hold it at a blue window.', 'Two rings move a taxi. Cows do not care.', 'Open them at a stop, and close them before you go.', 'Hold it. Tickets are most of your score.', 'Hold it. A dry passenger is a happy one.', 'Hold it. Calm people give a mood bonus.', 'Two people must push together.', 'Two people must lift together.', 'She will leave when she has eaten.', 'Quick, before it knocks somebody over.', 'Then walk to the blue seat at the back.'],
+  drop: 'Drop or throw', slower: 'Slower',
+  problems: { 7: 'Pole is off the wire', 8: 'Fuse is blown', 17: 'Stuck in the water: push', 10: 'Water in the tram', 18: 'Branch on the track', 12: 'Something is on the track: bell', 19: 'Cow on the track: banana', 11: 'Leak: put the bucket under it', 20: 'Loose umbrella', 21: 'A guest from 1943', 9: 'Slippery rails: sand', 5: 'Power is low: go slow' } as Record<number, string>,
+  hud: { health: 'Tram', water: 'Water', mood: 'Mood', fares: 'Fares', speed: ['Stop', 'Slow', 'Normal', 'Fast'], bend: 'Bend ahead. Slow down.', flood: 'Flood ahead. Go slow.', nextStop: '{0} in {1} m', atStop: '{0}. Open the doors.', boarding: '{0}. {1} still getting on or off.', leaveNow: '{0}. Close the doors and go.', passed: 'You passed the stop', quit: 'Leave the run', chat: 'Say', menu: 'Pause menu', resume: 'Back to the tram', action: 'Do it', alt: 'Throw', rescue: 'The city sent help', practice: 'Practice', bot: 'Bot' },
+  phrases: ['Water!', 'Fuse!', 'Pole!', 'Help here!', 'Brake!', 'I’ll do it', 'Thank you', 'Well done!'],
+  captions: { 6: '[bell]', 9: '[the pole jumps off the wire]', 12: '[a fuse pops]', 16: '[splash]', 20: '[crash]', 21: '[wheels squeal]', 24: '[the motor drowns]', 27: '[the power hums low]', 28: '[the power is back]', 29: '[dripping]', 30: '[an umbrella flaps]', 33: '[a polite cough from 1943]', 35: '[something is quietly repaired]', 38: '[people shout after the tram]', 41: '[moo]', thunder: '[thunder]' } as Record<string | number, string>,
+  over: { 1: 'You made it to the depot', 2: 'The tram broke down', 3: 'Midnight. The power is off' } as Record<number, string>,
+  overHint: { 1: 'The last tram is home, and so is everybody on it.', 2: 'Close. The night crew will tow her home.', 3: 'So close. Everybody walks home together.' } as Record<number, string>,
+  result: { score: 'Score', fares: 'Fares', mood: 'Happy passengers', time: 'Time left', damage: 'Damage', coins: 'Coins', xp: 'Experience', again: 'Back to the lobby', againPractice: 'Try again', awards: 'Tonight’s honours', lanterns: '{0} of 3 lanterns', saved: 'Saved to your ticket', saving: 'Saving…', late: 'Your coins are on their way. They will appear soon.', noCoins: 'Practice earns no coins. Open a room to earn some.' },
+  awards: { splasher: 'Most water thrown at a friend', pump: 'Human water pump', spark: 'Friend of all fuses', fisher: 'Best at fishing for the wire', conductor: 'Tickets, please!', aunty: 'Everybody’s favourite aunty', ringer: 'Could not stop ringing the bell', marathon: 'Walked to Gariahat inside the tram', juggler: 'Thinks the tram is a cricket pitch', hands: 'Safest pair of hands', floor: 'Knows the floor very well', beach: 'Brought the beach along', cowfriend: 'Trusted by cows', lifter: 'Strong as a tram horse', shelter: 'Patron of dry passengers', pilot: 'Hands off my controller', butler: 'After you, please', heels: 'Wore out the brake', medium: 'Good with ghosts' } as Record<string, string>,
+  wardrobe: { title: 'Wardrobe', coins: '{0} coins', kinds: { coat: 'Uniforms', hat: 'Hats', paint: 'Tram paint', bell: 'Bells', horn: 'Horns' }, body: 'Face', wear: 'Wear', worn: 'Wearing', use: 'Use', used: 'In use', buy: 'Buy for {0}', level: 'Level {0}', about: 'Looks only. Nothing here makes anybody stronger, and nothing costs real money. The host’s tram paint and bell are used in a room.', listen: 'Listen' },
+  items: { 'coat-khaki': 'Conductor’s khaki', 'coat-navy': 'Night driver', 'coat-raincoat': 'Yellow raincoat', 'coat-panjabi': 'Festival panjabi', 'coat-emerald': 'Depot master', 'hat-cap': 'Conductor’s cap', 'hat-gamchha': 'Gamchha', 'hat-topor': 'Topor', 'hat-tokri': 'Porter’s basket', 'hat-pot': 'Cooking pot', 'paint-green': 'Depot green', 'paint-red': 'Signal red', 'paint-blue': 'River blue', 'paint-mustard': 'Mustard', 'paint-durga': 'Puja special', 'bell-brass': 'Brass foot bell', 'bell-temple': 'Temple bell', 'bell-bicycle': 'Bicycle bell', 'horn-none': 'No horn', 'horn-bulb': 'Rubber bulb', 'horn-conch': 'Conch' } as Record<string, string>,
+  friends: { title: 'Friends', add: 'Add a friend', name: 'Their username', send: 'Ask', asking: 'Want to be friends', accept: 'Accept', decline: 'Decline', asked: 'Waiting for an answer', remove: 'Remove', block: 'Block', unblock: 'Unblock', blocked: 'Blocked', none: 'No friends here yet. Ask for their username, or play a run together first.', status: { menu: 'Here now', riding: 'On a tram', away: 'Away' }, needAccount: 'Sign in and choose a username to add friends.', invite: '{0} is waiting for you on a tram.', join: 'Get on', later: 'Not now', sent: 'Asked {0}.' },
+  boards: { title: 'Best runs', everyone: 'Everyone', friends: 'Friends', empty: 'Nobody has finished a run here yet.', needAccount: 'Only players who signed in and chose a username are listed.', place: 'Place', player: 'Player', score: 'Score', lanterns: 'Lanterns' },
+  me: { title: 'My ticket', level: 'Level {0}', next: '{0} of {1} to the next level', username: 'Username', usernameHint: '3 to 16 letters, digits or underscores. Other players see only this.', save: 'Save', saved: 'Saved', runs: 'Runs', wins: 'Reached the depot', history: 'Last runs', noRuns: 'Your first run will be listed here.', crew: 'With {0}', alone: 'With a helper bot', former: 'Former crew member', achievements: 'Stamps', data: 'My data', download: 'Download my data', remove: 'Delete my account', removeAsk: 'This deletes your account, coins, looks, friends and best runs. It cannot be undone. Your past runs stay in your friends’ lists under “Former crew member”.', removeYes: 'Delete everything', removeNo: 'Keep my account', empty: 'You have no ticket yet. Play a run, and it is made for you.' },
+  stamps: { 'first-ride': ['First ride', 'Play a run'], 'first-depot': ['Home at last', 'Reach the depot'], 'three-lanterns': ['Three lanterns', 'Earn all three in one run'], monsoon: ['Monsoon crew', 'Finish on Monsoon'], kalbaishakhi: ['Stormproof', 'Finish on Kalbaishakhi'], 'full-crew': ['Full crew', 'Finish with four friends'], spotless: ['Not a scratch', 'Finish with no damage'], 'cow-whisperer': ['Cow whisperer', 'Feed 10 cows'], 'ghost-host': ['Good host', 'Seat 5 ghosts'], 'bucket-brigade': ['Bucket brigade', 'Bail out 2,000 units of water'], 'ten-runs': ['Regular', 'Play 10 runs'], 'fifty-runs': ['Night shift', 'Play 50 runs'] } as Record<string, [string, string]>,
+  settings: { title: 'Settings', sound: 'Sound', music: 'Music', effects: 'Effects', picture: 'Picture', quality: 'Quality', qualities: { auto: 'Automatic', low: 'Low', medium: 'Medium', high: 'High' }, flashes: 'Lightning', flashOptions: { auto: 'Follow my device', full: 'Full', reduced: 'Reduce flashes' }, shake: 'Screen shake', reading: 'Reading', textSize: 'Text size', textSizes: { normal: 'Normal', large: 'Large', largest: 'Largest' }, captions: 'Show captions for important sounds', playing: 'Playing', tapToHold: 'Tap once instead of holding', slow: 'Slower practice mode', keys: 'Keys', keyNames: { left: 'Left', right: 'Right', up: 'Away from you', down: 'Towards you', action: 'Do a job', alt: 'Throw or drop', chat: 'Say something' }, pressKey: 'Press a key', resetKeys: 'Use the usual keys', people: 'Privacy', hidden: 'Hide from friends when I am here', keyUsed: 'That key is used already.' },
+  credits: { title: 'Credits' },
+  errors: { sign_in: 'Please sign in first.', name_taken: 'Somebody has this name already.', name_bad: 'Please choose another name: 3 to 16 letters, digits or underscores.', name_missing: 'Choose a username first.', not_enough_coins: 'You do not have enough coins yet.', level_too_low: 'Your level is too low for this.', already_owned: 'You own this already.', not_owned: 'You do not own this.', not_found: 'Nothing was found with this name.', too_many: 'That was a lot in a short time. Wait a little and try again.', blocked: 'That is not possible.', already_friends: 'You are friends already.', yourself: 'That is you.', invalid: 'Something in this is not right.', not_friends: 'You are not friends yet.', full: 'Your list of friends is full.', broken: 'Something went wrong. Please try again.', offline: 'The website cannot be reached.' } as Record<string, string>,
+  pause: { title: 'Paused', titleLive: 'The tram goes on without you', settings: 'Settings are on the settings page.' },
+  privacy: {
+    title: 'What is stored', link: 'Privacy',
+    parts: [
+      ['Playing as a guest', 'A cookie marks this browser, so coins and looks stay yours. It holds a random number and nothing about you. It lasts a year.'],
+      ['Signing in with Google', 'Google tells the game your name, email address and account number. They are stored to recognise you, and are never shown to another player.'],
+      ['What other players see', 'Your username, your level, how your character looks and your best scores. Friends also see whether you are here, unless you hide that in the settings.'],
+      ['Runs', 'Each finished run is stored with its score and the crew, for your history and the lists of best runs.'],
+      ['What is not here', 'No advertising, no tracking and no payments. There is no free text chat, only eight fixed phrases.'],
+      ['Getting it out', 'The page “My ticket” downloads everything stored about you, and deletes your account at once.'],
+    ],
+  },
+  creditsParts: [
+    ['The city', 'The stops are real places in Kolkata. The route between them is made up, and so are the shops. This is not a map of the tramways.'],
+    ['Pictures and sound', 'Every model, sign, sound and tune was made for this game, in code. Nothing was taken from another game.'],
+    ['Letters', 'Anek Bangla by Ek Type, under the SIL Open Font License 1.1.'],
+    ['Made with', 'three.js, React, Next.js, Tailwind CSS, Better Auth, Drizzle and Cloudflare Durable Objects. All are open source except the last.'],
+    ['Thank you', 'To the drivers and conductors of the trams of Kolkata, who have done this in real storms since 1902.'],
+  ],
+  loading: 'One moment…', rotate: 'Turn your phone sideways to see the whole tram.', yes: 'Yes', no: 'No', close: 'Close', noWebgl: 'This browser cannot draw 3D. Turn on hardware acceleration, or try another browser.',
+}
+export type Text = typeof en
