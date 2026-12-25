@@ -14,7 +14,9 @@ const policy = [
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  // Next would otherwise write an AGENTS.md into this folder.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   reactStrictMode: true,
   typedRoutes: true,
   distDir: process.env.NEXT_DIST || '.next',

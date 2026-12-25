@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { breakLine, isDrawing, person, send, tick } from './people'
 
 test('four friends join by link, finish a run, and their coins are saved', async ({ browser }) => {
-  test.setTimeout(200_000)
+  test.setTimeout(240_000)
   const [host, ...others] = await Promise.all(['anu_h', 'babu_h', 'chhanda', 'dipu_h'].map((name) => person(browser, name)))
   await host!.goto('/')
   await host!.getByRole('button', { name: 'Open a room' }).click()
@@ -29,7 +29,7 @@ test('four friends join by link, finish a run, and their coins are saved', async
 
   for (const page of [host!, ...others]) {
     await expect(page.getByText('honours')).toBeVisible({ timeout: 150_000 })
-    await expect(page.getByText('Saved to your ticket')).toBeVisible({ timeout: 25_000 })
+    await expect(page.getByText('Saved to your ticket')).toBeVisible({ timeout: 60_000 })
   }
   for (const page of [host!, ...others]) {
     await page.goto('/me')

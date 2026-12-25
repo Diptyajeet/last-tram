@@ -2,7 +2,7 @@
 
 A co-op browser game. Two to four friends keep Kolkata's last night tram running through a storm. Somebody drives, somebody throws water out of the window, somebody is on the roof line with the pole, and the cow wants a banana.
 
-![Eleven seconds of play: the pole is off the wire and a branch lies ahead](docs/pictures/play.gif)
+![Nine seconds of play: the lamps are out until the pole is back on the wire, and a branch lies ahead](docs/pictures/play.gif)
 
 *Recorded from the game itself. Bots are playing both characters.*
 

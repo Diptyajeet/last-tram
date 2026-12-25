@@ -29,7 +29,8 @@ export async function viewOf(db: Db, me: Profile | null) {
     signIn,
     player: {
       id: me.id, name: displayName(me), username: me.username, isSignedIn: me.userId !== null, coins: me.coins, ...levelFor(me.xp), worn: me.worn, items, hidden: me.hidden,
-      settings: { ...DEFAULT_SETTINGS, ...me.settings }, runs: me.runs, wins: me.wins, stats: me.stats, achievements: achievements.map((a) => a.name),
+      /** null until something was saved, so that signing in does not undo the choices made in this browser. */
+      settings: Object.keys(me.settings).length ? { ...DEFAULT_SETTINGS, ...me.settings } : null, runs: me.runs, wins: me.wins, stats: me.stats, achievements: achievements.map((a) => a.name),
     },
   }
 }

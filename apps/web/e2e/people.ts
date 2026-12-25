@@ -3,6 +3,7 @@ import { expect, type Browser, type Page } from '@playwright/test'
 /** A new person with a browser of their own. Nobody sees the real name, so tests can look for it. */
 export async function person(browser: Browser, username: string, options: Parameters<Browser['newContext']>[0] = {}): Promise<Page> {
   const page = await (await browser.newContext(options)).newPage()
+
   await page.goto('/me')
   await page.getByLabel(/own computer/).fill(`Real ${username}`)
   await page.getByRole('button', { name: 'Local sign-in' }).click()

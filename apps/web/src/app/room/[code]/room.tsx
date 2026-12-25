@@ -49,7 +49,7 @@ function Inside({ connection }: { connection: RoomConnection }) {
 
   // A guest gets a ticket by joining, so the name is only known now.
   useEffect(() => { if (status === 'open') void refresh() }, [status, refresh])
-  useEffect(() => { if (player && lobby?.phase === 'lobby') runsBefore.current = player.runs }, [player, lobby?.phase])
+  useEffect(() => { if (player && (lobby?.phase === 'lobby' || (lobby?.phase === 'run' && runsBefore.current === null))) runsBefore.current = player.runs }, [player, lobby?.phase])
   useEffect(() => { connection.hear((slot, phrase) => game.current?.bubble(slot, phrase)) }, [connection])
 
   // The room sends the result to the website, which can take a moment.
@@ -58,13 +58,14 @@ function Inside({ connection }: { connection: RoomConnection }) {
     setSaved('saving')
     let isGone = false
     void (async () => {
-      for (const seconds of [0.6, 1.5, 3, 5, 8]) {
+      // The room tries again after 5, 15 and 60 seconds, so a late result may still arrive while this is on screen.
+      for (const [i, seconds] of [0.6, 1.5, 3, 5, 8, 15, 30, 45].entries()) {
         await new Promise((done) => setTimeout(done, seconds * 1000))
         if (isGone) return
         const now = await refresh()
         if (now?.player && now.player.runs > (runsBefore.current ?? now.player.runs - 1)) return setSaved('saved')
+        if (i >= 4) setSaved('late')
       }
-      setSaved('late')
     })()
     return () => { isGone = true }
   }, [result, refresh])

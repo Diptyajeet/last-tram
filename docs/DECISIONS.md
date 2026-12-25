@@ -33,7 +33,7 @@ What was chosen where the brief left room, why, and what was rejected.
 | Extra tables: `invite`, `rate_limit`, `auth_rate_limit` | Limits must also hold across many server processes | Limits in memory |
 | "Online" means seen in the last minutes, and "riding" is set when a ticket is given | No database call during a run | A heartbeat from the room |
 | `run_player` holds no name | Deleting an account then really removes it | Copying names into runs |
-| Settings are kept in the browser, and also in the account | They work at once and without a server | Only one of the two |
+| Settings are kept in the browser, and also in the account | They work at once and without a server. Picture quality is the exception: it belongs to the device | Only one of the two |
 | Tests use PGlite. The same tests also run on a real Postgres in GitHub Actions | PGlite has one connection, so it cannot show real clashes | Only PGlite |
 
 ## Look and sound

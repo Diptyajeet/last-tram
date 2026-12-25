@@ -34,7 +34,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     try {
       const answer = await ask('me', {})
       setMe(answer)
-      if (answer.player?.isSignedIn) setSettings(answer.player.settings)
+      const stored = answer.player?.isSignedIn ? answer.player.settings : null
+      // The picture quality belongs to this device, and the rest to the player.
+      if (stored) setSettings((old) => ({ ...stored, quality: old.quality }))
       return answer
     } catch {
       setMe((old) => old ?? { player: null, signIn: { google: false, test: false } })

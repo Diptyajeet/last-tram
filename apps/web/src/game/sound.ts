@@ -49,10 +49,10 @@ export class Sound {
   }
 
   /** Browsers only allow sound after the first key or touch. */
-  wake = () => { if (this.context.state === 'suspended') void this.context.resume() }
+  wake = () => { if (this.context.state === 'suspended') this.pause(false) }
   setVolume(v: { music: number; effects: number }) { this.effects.gain.value = v.effects; this.music.gain.value = v.music * 0.5 }
-  pause(isPaused: boolean) { void (isPaused ? this.context.suspend() : this.context.resume()) }
-  dispose() { void this.context.close() }
+  pause(isPaused: boolean) { if (this.context.state !== 'closed') (isPaused ? this.context.suspend() : this.context.resume()).catch(() => { /* It was closed in this moment. */ }) }
+  dispose() { if (this.context.state !== 'closed') void this.context.close() }
 
   private gain(value: number, to: AudioNode) { const g = this.context.createGain(); g.gain.value = value; g.connect(to); return g }
   private filter(type: BiquadFilterType, frequency: number, to: AudioNode) { const f = this.context.createBiquadFilter(); f.type = type; f.frequency.value = frequency; f.connect(to); return f }
