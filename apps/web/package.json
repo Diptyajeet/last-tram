@@ -1,0 +1,43 @@
+{
+  "name": "@last-tram/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc -p .",
+    "test": "vitest run --dir test --testTimeout 60000",
+    "e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:deploy": "tsx scripts/db.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/anek-bangla": "^5.2.0",
+    "@last-tram/bots": "workspace:*",
+    "@last-tram/protocol": "workspace:*",
+    "@last-tram/scene": "workspace:*",
+    "@last-tram/sim": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "vitest": "^5.1.2"
+  }
+}
