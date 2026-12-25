@@ -1,0 +1,10 @@
+{
+  "name": "@last-tram/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run" },
+  "dependencies": { "@last-tram/sim": "workspace:*" },
+  "devDependencies": { "@last-tram/bots": "workspace:*", "fast-check": "^5.0.1", "vitest": "^5.1.2" }
+}

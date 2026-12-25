@@ -1,0 +1,10 @@
+{
+  "name": "@last-tram/bots",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run", "balance": "tsx src/balance.ts" },
+  "dependencies": { "@last-tram/sim": "workspace:*" },
+  "devDependencies": { "@types/node": "^24.19.5", "vitest": "^5.1.2", "tsx": "^4.23.16" }
+}
