@@ -14,7 +14,7 @@ A co-op browser game. Two to four friends keep Kolkata's last night tram running
 
 ## Run it
 
-You need [Node.js](https://nodejs.org/) 22 or newer and [pnpm](https://pnpm.io/installation). No accounts, no keys.
+You need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/installation). No accounts, no keys.
 
 ```
 pnpm install
