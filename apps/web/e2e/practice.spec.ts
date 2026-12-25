@@ -2,7 +2,7 @@ import { devices, expect, test } from '@playwright/test'
 import { build } from 'esbuild'
 import { fileURLToPath } from 'node:url'
 import { Bot } from '@last-tram/bots'
-import { advance, createRun, hashState } from '@last-tram/sim'
+import { advance, Button, createRun, hashState, Stat, type State } from '@last-tram/sim'
 import { isDrawing, myPlace } from './people'
 
 test('practice works while every server call fails', async ({ page }) => {
@@ -36,6 +36,40 @@ test('a thumb can walk and work on a phone', async ({ browser }) => {
   await expect.poll(() => myPlace(page)).toBeGreaterThan(start + 1)
   await finger.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(page.locator('.touch-action')).toBeInViewport()
+})
+
+test('a whole run can be played by touch on a phone', async ({ browser }) => {
+  test.setTimeout(170_000)
+  const page = await (await browser.newContext(devices['Pixel 7 landscape'])).newPage()
+  await page.goto('/practice?test&seed=3')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await isDrawing(page)
+  const middle = async (selector: string) => { const b = (await page.locator(selector).boundingBox())!; return { x: b.x + b.width / 2, y: b.y + b.height / 2 } }
+  const [pad, action, throwing] = await Promise.all(['.touch-pad', '.touch-action', '.touch-alt'].map(middle))
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: { x: number; y: number }) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] })
+
+  // A bot looks at the run and decides. One finger does what it says, on the same places as a thumb.
+  const brain = new Bot({ seed: 5, skill: 0.9 })
+  let held = 'nothing', last = -1, stats: number[] = []
+  while (await page.locator('.result').count() === 0) {
+    const state = await page.evaluate(() => (window as unknown as { lastTram: { session: { now: State } } }).lastTram.session.now)
+    if (state.tick === last) continue
+    last = state.tick
+    stats = state.stats[0]!
+    const { mx, mz, buttons } = brain.play(state, 0)
+    const wanted = buttons & Button.Action ? 'action' : buttons ? 'throw' : mx || mz ? 'pad' : 'nothing'
+    if (wanted !== held) {
+      if (held !== 'nothing') await touch('touchEnd')
+      if (wanted !== 'nothing') await touch('touchStart', wanted === 'pad' ? pad : wanted === 'action' ? action : throwing)
+      held = wanted
+    }
+    if (wanted === 'pad') await touch('touchMove', { x: pad!.x + mx * 6, y: pad!.y + mz * 6 })
+  }
+  await expect(page.getByText('You made it to the depot')).toBeVisible()
+  expect(stats[Stat.Walked]).toBeGreaterThan(20)
+  // Different jobs were done by the finger itself, and not only by the helper.
+  expect(stats.filter((n, i) => i !== Stat.Walked && n > 0).length).toBeGreaterThan(2)
 })
 
 test('with reduced motion the lightning is only a faint glow', async ({ browser }) => {

@@ -3,7 +3,7 @@
   "concurrency": "3",
   "globalPassThroughEnv": ["*"],
   "tasks": {
-    "build": { "outputs": [".next/**", "!.next/cache/**"] },
+    "build": { "env": ["ROOMS_URL"], "outputs": [".next/**", "!.next/cache/**"] },
     "typecheck": {},
     "test": {}
   }

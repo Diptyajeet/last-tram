@@ -8,6 +8,8 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 3,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  // The first visit of a page also compiles it.
+  expect: { timeout: 20_000 },
   use: { actionTimeout: 15_000, baseURL: `http://localhost:${port}`, trace: 'retain-on-failure', launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } }],
   webServer: { command: `node ../../scripts/dev.mjs --memory --test --port=${port} --rooms-port=8917`, url: `http://localhost:${port}`, timeout: 90_000, stdout: 'ignore', stderr: 'pipe' },

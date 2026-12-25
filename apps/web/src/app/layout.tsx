@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import '@fontsource-variable/anek-bangla/standard.css'
+import './type.css'
 import './globals.css'
 import './game.css'
 import { text } from '@/text'

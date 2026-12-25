@@ -109,7 +109,7 @@ export const CONFIG = {
   /** One entry for each level: Drizzle, Monsoon, Kalbaishakhi. */
   difficulty: [
     { eventEvery: 23, deepFlood: 0.25, damage: 0.7, rain: 0.6, crewPressure: 0.08, lanterns: [420, 620], pay: 1 },
-    { eventEvery: 15.5, deepFlood: 0.45, damage: 1.1, rain: 1.1, crewPressure: 0.17, lanterns: [380, 560], pay: 1.5 },
+    { eventEvery: 14.4, deepFlood: 0.45, damage: 1.1, rain: 1.1, crewPressure: 0.145, lanterns: [380, 560], pay: 1.5 },
     { eventEvery: 11.5, deepFlood: 0.65, damage: 1.4, rain: 1.45, crewPressure: 0.14, lanterns: [320, 500], pay: 2.2 },
   ] as [Level, Level, Level],
 
