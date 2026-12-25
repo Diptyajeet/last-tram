@@ -1,16 +1,33 @@
 # Last Tram
 
-A co-op browser game. Two to four friends keep Kolkata's last night tram running through a storm. Somebody drives, somebody throws water out of the window, somebody is on the roof line with the pole, and the cow wants a banana.
+[![Check](https://github.com/Diptyajeet/last-tram/actions/workflows/check.yml/badge.svg)](https://github.com/Diptyajeet/last-tram/actions/workflows/check.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-1f6f78)](LICENSE)
+
+A co-op browser game for two to four friends. Keep Kolkata's last night tram running through a storm, and bring everybody home before the power is cut at midnight.
 
 ![Nine seconds of play: the lamps are out until the pole is back on the wire, and a branch lies ahead](docs/pictures/play.gif)
 
 *Recorded from the game itself. Bots are playing both characters.*
 
-- **Play with a link.** One person opens a room and shares it. No download, and no account needed.
-- **Three routes and three kinds of weather,** from Drizzle to Kalbaishakhi.
-- **Something to keep.** Coins, levels, stamps, clothes and paint for the tram.
-- **Practice alone** with a helper bot. That works without a server.
-- **Keyboard, gamepad or thumbs.**
+Somebody drives. Somebody throws water out of the window. Somebody holds the pole to the wire. And the cow on the track wants a banana.
+
+## What it does
+
+- **Play with a link.** One person opens a room and shares it. No download, and no account needed
+- **Too many jobs for one person.** Fuses, floods, fares, leaks, loose umbrellas, fallen branches and a guest from 1943
+- **Three routes and three kinds of weather,** from Drizzle to Kalbaishakhi
+- **Your own character moves at once,** also on a slow connection. If you drop out, you have 60 seconds to return to the same place
+- **Progress that stays.** Coins, levels, stamps, clothes and paint for the tram. Looks only, and never for real money
+- **Practice alone** with a helper bot, entirely in the browser
+- **Keyboard, gamepad or thumbs,** with changeable keys, captions, larger text and fewer flashes
+- **Everything is made in code.** No model files and no sound files
+
+| | |
+|---|---|
+| ![The tram in deep water on College Street](docs/pictures/flood.webp) | ![Neon streets, with a leak, a loose umbrella and a ghost on board](docs/pictures/neon.webp) |
+| A flooded street between the book stalls | A bad moment on the way to Gariahat |
+| ![Three players in the lobby, with weather and route to choose](docs/pictures/crew.webp) | ![The touch controls on a phone](docs/pictures/phone.webp) |
+| The crew gets ready | On a phone, with thumb controls |
 
 ## Run it
 
@@ -25,9 +42,22 @@ Open <http://localhost:3000>. If that port is taken, the terminal shows another 
 
 On Windows, keep the project in a folder with a short path, such as `C:\code\last-tram`. Very long paths stop some of the tools.
 
-## How it works
+## How it is built
+
+```mermaid
+flowchart LR
+  B["Browser<br/>three.js, prediction"] <-->|"buttons up, changes down<br/>WebSocket"| R["Durable Object<br/>one for each crew"]
+  B -->|HTTPS| N["Next.js"]
+  N -->|"signed ticket"| B
+  R -->|"signed result, paid once"| N
+  N --> P[("Postgres")]
+  S["packages/sim<br/>the rules"] -.->|runs in| B
+  S -.->|runs in| R
+```
 
 Browsers send only which buttons are pressed. One Cloudflare Durable Object for each crew runs the rules 20 times a second and sends back what changed. Your own browser runs the same rules at once, so your character never waits for the network. When a run ends, the room sends a signed result to the website, which pays it out exactly once.
+
+**Made with** TypeScript, Next.js, React, three.js, Tailwind CSS, Cloudflare Durable Objects, Postgres with Drizzle, Better Auth, Vitest and Playwright.
 
 | Folder | What is in it |
 |---|---|
@@ -38,7 +68,16 @@ Browsers send only which buttons are pressed. One Cloudflare Durable Object for 
 | `apps/rooms` | Live matches on Cloudflare |
 | `apps/web` | The website and the game page, in Next.js, with Postgres |
 
-More: [Architecture](docs/ARCHITECTURE.md) · [Study guide](docs/STUDY_GUIDE.md) · [Decisions](docs/DECISIONS.md) · [Balance](docs/BALANCE.md) · [Credits](docs/CREDITS.md) · [Putting it online](docs/OWNER_STEPS.md)
+## Read more
+
+| Document | What is in it |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | How a key press travels to four screens |
+| [Study guide](docs/STUDY_GUIDE.md) | Prediction, server authority, paying once and reconnecting, in plain words |
+| [Decisions](docs/DECISIONS.md) | What was chosen, why, and what was rejected |
+| [Balance](docs/BALANCE.md) | Results of 12,000 bot runs |
+| [Putting it online](docs/OWNER_STEPS.md) | Google sign-in, Neon, Cloudflare and Vercel, step by step |
+| [Credits](docs/CREDITS.md) | Typeface, libraries, and what is fictional |
 
 ## Tests
 
@@ -83,7 +122,6 @@ The database tests use a Postgres inside the process. Set `TEST_DATABASE_URL` to
 - Firefox. The test browser did not start on the computer where this was built.
 - Real gamepads, and a screen reader used by a person. The menus pass the automatic accessibility rules (axe) and work with the keyboard.
 - The sound, by ear. It runs without errors.
-- The GitHub Actions workflow, because nothing has been pushed.
 
 ## Licence
 
