@@ -141,7 +141,7 @@ export const ROUTES: Route[] = [
   { id: 'last-line', level: 1, stops: ['Shyambazar', 'College Street', 'Esplanade', 'Gariahat Depot'], at: [0, 580, 1180, 1800], bends: [[330, 34], [860, 38], [1470, 40]], moods: [0, 1, 2] },
   { id: 'river-line', level: 3, stops: ['Bagbazar Ghat', 'Hatibagan', 'Sealdah', 'Gariahat Depot'], at: [0, 540, 1200, 1840], bends: [[180, 30], [380, 34], [780, 36], [1010, 30], [1560, 44]], moods: [0, 0, 2] },
   { id: 'south-line', level: 6, stops: ['Kidderpore', 'Hazra', 'Rashbehari', 'Gariahat Depot'], at: [0, 640, 1260, 1880], bends: [[220, 40], [470, 30], [820, 44], [1060, 34], [1420, 30], [1640, 44]], moods: [2, 1, 2] },
-  /** A few seconds long, for automated tests. The room only accepts it when TEST_ROUTES is on. */
-  { id: 'test', level: 99, stops: ['A', 'B', 'C', 'D'], at: [0, 60, 120, 180], bends: [], moods: [0, 1, 2] },
+  /** One stop and about a minute, for automated tests. The room only accepts it when TEST_ROUTES is on. */
+  { id: 'test', level: 99, stops: ['A', 'B', 'C', 'D'], at: [0, 30, 31, 62], bends: [], moods: [0, 1, 2] },
 ]
 export const TEST_ROUTE = 3

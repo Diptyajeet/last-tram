@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "last-tram-rooms",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true },
+  // WEB_URL is the address of the website. Only its pages may connect, and results are sent there.
+  // This value is for local work. docs/OWNER_STEPS.md says how to set the live one.
+  // The secret ROOM_SECRET is set with "wrangler secret put ROOM_SECRET".
+  "vars": { "WEB_URL": "http://localhost:3000" }
+}
