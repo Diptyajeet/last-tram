@@ -15,7 +15,8 @@ export default defineConfig({
     actionTimeout: 15_000, baseURL: `http://localhost:${port}`,
     // Several browsers share one computer here, often without a graphics card.
     storageState: { cookies: [], origins: [{ origin: `http://localhost:${port}`, localStorage: [{ name: 'last-tram-settings', value: '{"quality":"low"}' }] }] },
-    trace: 'retain-on-failure',
+    // A trace records every step, which is too much work for the small computers of GitHub.
+    trace: process.env.CI ? 'off' : 'retain-on-failure', screenshot: 'only-on-failure',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 }, launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } } },

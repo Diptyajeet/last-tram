@@ -39,8 +39,9 @@ test('a thumb can walk and work on a phone', async ({ browser }) => {
 })
 
 test('a whole run can be played by touch on a phone', async ({ browser }) => {
-  test.setTimeout(170_000)
-  const page = await (await browser.newContext(devices['Pixel 7 landscape'])).newPage()
+  // Without a graphics card the game may run slower than real time, so there is room, and fewer pixels.
+  test.setTimeout(300_000)
+  const page = await (await browser.newContext({ ...devices['Pixel 7 landscape'], deviceScaleFactor: 1 })).newPage()
   await page.goto('/practice?test&seed=3')
   await page.getByRole('button', { name: 'Start' }).click()
   await isDrawing(page)
