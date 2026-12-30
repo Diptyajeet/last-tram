@@ -21,7 +21,7 @@ export const en = {
     ],
     closed: 'The depot is closed until 5:30 am IST. Practice runs still work.',
   },
-  signIn: { google: 'Sign in with Google', test: 'Local sign-in', testHint: 'Only on your own computer, for tests', out: 'Sign out', why: 'Your coins, looks and best runs are then the same on every device.', none: 'Signing in is not set up on this copy.', guest: 'You play as a guest on this browser.' },
+  signIn: { google: 'Sign in with Google', test: 'Local sign-in', testHint: 'Only on your own computer, for tests', out: 'Sign out', why: 'Your coins, looks and best runs are then the same on every device.', none: 'Signing in is not open yet. Your coins and looks stay in this browser.', guest: 'You play as a guest on this browser.' },
   room: {
     title: 'The crew', code: 'Room code', copy: 'Copy the link', copied: 'Link copied', share: 'Send this link to your friends. It opens the room.',
     waiting: 'Free place', ready: 'I am ready', notReady: 'Not ready yet', isReady: 'Ready', away: 'Away', host: 'Host', you: 'You', start: 'Ring the bell and go', startAlone: 'Go with a helper bot',

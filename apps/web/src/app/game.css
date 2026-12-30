@@ -42,19 +42,20 @@
 .hud-problems li { background: #f1e4c3; color: #2b1a18; padding: .2rem .7rem .1rem; font-weight: 600; border-left: 5px solid #c98a1c; }
 .hud-problems .is-severe { border-color: #b0241c; background: #ffd9c7; }
 
-.hud-prompt { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; background: #f1e4c3; color: #2b1a18; padding: .35rem .9rem .3rem .45rem; font-weight: 650; font-size: 1.1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+/* Boxes that move over the picture are 1% see-through. Without a graphics card, Chrome leaves a dark hole in the picture for solid ones. */
+.hud-prompt { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; background: #f1e4c3fd; color: #2b1a18; padding: .35rem .9rem .3rem .45rem; font-weight: 650; font-size: 1.1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; }
 .hud-prompt small { display: block; font-weight: 500; font-size: .88rem; white-space: normal; text-wrap: balance; max-width: min(24rem, calc(100vw - 3rem)); }
 .hud-prompt small:empty { display: none; }
 .hud-key { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: .1rem .5rem 0; background: #2b1a18; color: #fff6dc; font: inherit; font-size: .95rem; font-weight: 650; }
 .hud-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #17784a; transform-origin: left; transform: scaleX(0); }
-.hud-pole { position: absolute; left: 0; top: 0; width: 9rem; height: 1.1rem; background: #0a0d14; border: 2px solid #ffe9b0; }
+.hud-pole { position: absolute; left: 0; top: 0; width: 9rem; height: 1.1rem; background: #0a0d14fd; border: 2px solid #ffe9b0; }
 .hud-pole-zone { position: absolute; left: 36%; width: 28%; inset-block: 0; background: #5fd07c; }
 .hud-pole-tip { position: absolute; inset-block: -5px; width: 5px; margin-left: -2px; background: #fff; }
 
 .hud-tag { position: absolute; left: 0; top: 0; font-weight: 700; font-size: .92rem; text-shadow: 0 0 3px #000, 0 1px 2px #000; white-space: nowrap; }
-.hud-bubble { position: absolute; left: 0; top: 0; background: #fffaf0; color: #2b1a18; border: 3px solid; padding: .2rem .8rem .1rem; font-weight: 650; white-space: nowrap; }
-.hud-arrow { position: absolute; top: calc(28% + var(--row) * 2.3rem); background: #ffc65c; color: #2b1a18; font-weight: 650; padding: .25rem .7rem .15rem; }
-.hud-arrow.is-severe { background: #b0241c; color: #fff; }
+.hud-bubble { position: absolute; left: 0; top: 0; background: #fffaf0fd; color: #2b1a18; border: 3px solid; padding: .2rem .8rem .1rem; font-weight: 650; white-space: nowrap; }
+.hud-arrow { position: absolute; top: calc(28% + var(--row) * 2.3rem); background: #ffc65cfd; color: #2b1a18; font-weight: 650; padding: .25rem .7rem .15rem; }
+.hud-arrow.is-severe { background: #b0241cfd; color: #fff; }
 .is-left { left: 0; } .is-right { right: 0; }
 .hud-captions { position: absolute; bottom: 4.4rem; left: 50%; transform: translateX(-50%); display: grid; gap: .2rem; justify-items: center; }
 .hud-captions span { background: #000c; padding: .15rem .8rem; }

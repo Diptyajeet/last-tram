@@ -1,7 +1,10 @@
 # Last Tram
 
 [![Check](https://github.com/Diptyajeet/last-tram/actions/workflows/check.yml/badge.svg)](https://github.com/Diptyajeet/last-tram/actions/workflows/check.yml)
+[![Live](https://img.shields.io/badge/play-last--tram--kolkata.vercel.app-d08a1d)](https://last-tram-kolkata.vercel.app)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1f6f78)](LICENSE)
+
+**Play it now: <https://last-tram-kolkata.vercel.app>**. It is free, and you need no account.
 
 A co-op browser game for two to four friends. Keep Kolkata's last night tram running through a storm, and bring everybody home before the power is cut at midnight.
 
@@ -10,6 +13,14 @@ A co-op browser game for two to four friends. Keep Kolkata's last night tram run
 *Recorded from the game itself. Bots are playing both characters.*
 
 Somebody drives. Somebody throws water out of the window. Somebody holds the pole to the wire. And the cow on the track wants a banana.
+
+## Play it
+
+1. Open <https://last-tram-kolkata.vercel.app> and choose **Open a room**.
+2. Send the link to one to three friends. A phone or a computer will do.
+3. When everybody is ready, ring the bell. Reach Gariahat Depot before midnight.
+
+Nobody around? **Practise alone** gives you a bot as a partner.
 
 ## What it does
 
@@ -29,7 +40,7 @@ Somebody drives. Somebody throws water out of the window. Somebody holds the pol
 | ![Three players in the lobby, with weather and route to choose](docs/pictures/crew.webp) | ![The touch controls on a phone](docs/pictures/phone.webp) |
 | The crew gets ready | On a phone, with thumb controls |
 
-## Run it
+## Run it on your own computer
 
 You need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/installation). No accounts, no keys.
 
@@ -56,6 +67,14 @@ flowchart LR
 ```
 
 Browsers send only which buttons are pressed. One Cloudflare Durable Object for each crew runs the rules 20 times a second and sends back what changed. Your own browser runs the same rules at once, so your character never waits for the network. When a run ends, the room sends a signed result to the website, which pays it out exactly once.
+
+| Part | Runs on | Where |
+|---|---|---|
+| Website | Vercel | Singapore |
+| Rooms | Cloudflare Workers and Durable Objects | near the first player |
+| Database | Neon Postgres | Singapore |
+
+Every push to `main` is tested by GitHub Actions and put online by Vercel. The rooms are deployed by hand, as [Putting it online](docs/OWNER_STEPS.md) says.
 
 **Made with** TypeScript, Next.js, React, three.js, Tailwind CSS, Cloudflare Durable Objects, Postgres with Drizzle, Better Auth, Vitest and Playwright.
 
@@ -92,6 +111,8 @@ Browsers send only which buttons are pressed. One Cloudflare Durable Object for 
 
 The database tests use a Postgres inside the process. Set `TEST_DATABASE_URL` to run them on a real one.
 
+**On the live site**, 30 December 2026: four guests in four browsers played one whole run, about eight minutes, with bots pressing the buttons. One connection was cut on the way and came back. The crew reached the depot, and each guest still had the 103 coins after loading the site again. A made-up result, the test sign-in and requests from another website were all refused.
+
 ### Speed, as measured
 
 | | Result | Target |
@@ -114,8 +135,7 @@ The database tests use a Postgres inside the process. Set `TEST_DATABASE_URL` to
 
 ## Not tested
 
-- Google sign-in with real keys. The tests use a local sign-in that a production build refuses.
-- The live services: Cloudflare, Neon and Vercel. The rooms ran in Cloudflare's local runtime, and the database tests ran on PGlite and on a real Postgres 18 in Docker.
+- Google sign-in with real keys. It is not switched on yet, so everybody plays as a guest on the live site. The tests use a local sign-in that a production build refuses.
 - The message for a used-up daily limit, against the real limit.
 - Real phones, real thumbs and real mobile networks. Phones were imitated in Chromium.
 - Safari on a real iPhone or Mac. The tests pass in WebKit, its engine, but the Windows version of WebKit has no sound, and iPhone screens were only imitated.

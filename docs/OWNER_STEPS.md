@@ -1,6 +1,17 @@
 # Owner steps
 
-Everything here needs your own accounts, so it was left for you. All of it fits the free plans. Do the steps in order, and run the commands in the main folder unless a step says otherwise.
+Everything here fits the free plans. Do the steps in order, and run the commands in the main folder unless a step says otherwise.
+
+**Already done on 30 December 2026**, with guests only:
+
+| Part | Address or name |
+|---|---|
+| Website, on Vercel (`SITE`) | <https://last-tram-kolkata.vercel.app>, project `last-tram-kolkata`. Every push to `main` is published |
+| Rooms, on Cloudflare (`ROOMS`) | <https://last-tram-rooms.atelier-edge.workers.dev> |
+| Database, on Neon | `last-tram-db`, made through Vercel's **Storage** page. Vercel holds its addresses |
+
+**Still to do:** Google sign-in (step 1, then add its two values at Vercel as in step 4.3, and deploy again) and a match on real phones (step 5). The rest is here for a new copy, or for later changes.
+
 
 Make two secrets first and keep them in a password manager. Run this twice, once for `AUTH_SECRET` and once for `ROOM_SECRET`:
 
